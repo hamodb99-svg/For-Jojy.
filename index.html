@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Jojy</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #121212; /* لون خلفية داكن وأنيق */
+            font-family: 'Courier New', Courier, monospace; /* خط يشبه الآلة الكاتبة */
+            color: #ffffff; /* لون النص أبيض */
+            text-align: center;
+            overflow: hidden;
+        }
+
+        #text-container {
+            font-size: 24px;
+            padding: 20px;
+            max-width: 80%;
+            line-height: 1.6;
+            min-height: 100px;
+            transition: opacity 1s ease-in-out; /* تأثير اختفاء ناعم */
+        }
+
+        /* تأثير مؤشر الكتابة (الشرطة التي تومض) */
+        .cursor {
+            display: inline-block;
+            width: 10px;
+            height: 24px;
+            background-color: #ff66b2; /* لون المؤشر وردي */
+            animation: blink 0.7s infinite;
+            vertical-align: middle;
+            margin-left: 5px;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* تلوين النص الثاني بلون مميز */
+        .pink-text {
+            color: #ff66b2;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="text-container">
+        <span id="typed-text"></span><span class="cursor"></span>
+    </div>
+
+    <script>
+        // النصوص المطلوبة
+        const text1 = "I love you, I'm sorry, You were the best but you were the worst. As sick as it sounds, I loved you first.";
+        const text2 = "I'm sorry MY LITTLE BABY GIRL JOJY, I didn't mean to upset you. I loooovvvee uuuuu sooooo muuucch";
+        
+        const textElement = document.getElementById("typed-text");
+        const container = document.getElementById("text-container");
+        
+        // سرعة الكتابة (بالميلي ثانية)
+        const typingSpeed = 80; 
+
+        // دالة للتوقف المؤقت
+        const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+
+        // دالة تأثير الكتابة
+        async function typeWriter(text, isPink = false) {
+            textElement.innerHTML = ""; // تفريغ النص
+            if (isPink) {
+                textElement.className = "pink-text"; // إضافة اللون الوردي للنص الثاني
+            } else {
+                textElement.className = "";
+            }
+
+            for (let i = 0; i < text.length; i++) {
+                textElement.innerHTML += text.charAt(i);
+                await sleep(typingSpeed);
+            }
+        }
+
+        // تسلسل الأحداث
+        async function startSequence() {
+            // 1. كتابة النص الأول
+            await typeWriter(text1);
+            
+            // 2. الانتظار لمدة 3 ثوانٍ
+            await sleep(3000);
+            
+            // 3. إخفاء النص
+            container.style.opacity = 0;
+            await sleep(1000); // انتظار حتى ينتهي تأثير الاختفاء
+            
+            // 4. كتابة النص الثاني (باللون الوردي) وإعادته للظهور
+            textElement.innerHTML = "";
+            container.style.opacity = 1;
+            await typeWriter(text2, true);
+        }
+
+        // تشغيل الكود بمجرد تحميل الصفحة
+        window.onload = startSequence;
+    </script>
+</body>
+</html>
